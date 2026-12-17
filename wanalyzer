@@ -1,0 +1,28 @@
+rom collections import Counter
+while True:
+    seq = input("print ur sequence:")
+    organism = input('print organism or skip: ')
+    if organism in {''}:
+        organism = 'unknown'
+    show_gc = input("print yes or skip:")
+    if show_gc in {''}:
+            show_gc = False
+    label = input('print ur label or skip: ')
+    if label in {''}:
+         label = 'dna_sequence'
+    def analyze_dna(seq, organism='unknown', show_gc=True, label='dna_seqeunce'):
+        stats = Counter(seq)
+        if show_gc:
+            c = stats['c']
+            g = stats['g']
+        else:
+             g = 0
+             c = 0
+        return f"""{label}
+{organism}
+{len(seq)}
+{(g+c)/len(seq)*100}"""
+
+
+    print(analyze_dna('agtcggtcaacgtcagc'))
+    print(analyze_dna(seq, organism, show_gc, label)) 
